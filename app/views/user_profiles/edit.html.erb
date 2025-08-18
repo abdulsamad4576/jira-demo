@@ -1,0 +1,22 @@
+<h2>Edit Profile</h2>
+
+<%= form_with(model: @user_profile, url: user_profile_path, method: :patch) do |f| %>
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :email %>
+    <%= f.email_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :designation %>
+    <%= f.text_field :designation %>
+  </div>
+
+  <div>
+    <%= f.submit "Update Profile" %>
+  </div>
+<% end %>
