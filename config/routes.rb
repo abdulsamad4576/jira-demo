@@ -1,8 +1,16 @@
 Rails.application.routes.draw do
   devise_for :users
   resource :user_profile, only: [:edit, :update]
-  #get :edit, to: "user_profiles#edit"
-  #resources :users
+  
+
+  resources :projects do
+    member do
+      get :manage_members
+      post :add_member
+      delete :remove_member
+    end
+  end
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

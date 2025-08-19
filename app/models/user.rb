@@ -4,9 +4,21 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
+  #relation with UserProfile, 1 to 1
+  has_one :user_profile, dependent: :destroy#use delete_all if error
 
-  has_one :user_profile, dependent: :destroy
 
+  #relation with projects
+  has_many :created_projects, class_name: "Project", foreign_key: "creator_id"
+  #relation with Project, M to N
+  has_many :projects, through: :project_members
+  has_many :project_members
+
+
+  
+
+
+  #whenever user is created on signup, its corresponding UserProfile is generated
   after_create :automatically_generate_profile
 
   private

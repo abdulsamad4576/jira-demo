@@ -1,0 +1,12 @@
+<h2>My Projects</h2>
+
+<%= link_to "New Project", new_project_path, class: "btn btn-primary" %>
+
+<ul>
+  <% @projects.each do |project| %>
+    <li>
+      <%= link_to project.name, project %> 
+      (Creator: <%= project.creator.email %>)
+    </li>
+  <% end %>
+</ul>

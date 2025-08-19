@@ -1,0 +1,17 @@
+<h2><%= @project.name %></h2>
+<p>Created by: <%= @project.creator.email %></p>
+
+<h3>Members:</h3>
+<ul>
+  <% @project.users.each do |user| %>
+    <li><%= user.email %></li>
+  <% end %>
+</ul>
+
+<% if current_user == @project.creator %>
+  <%# link_to "Edit Project", edit_project_path(@project) %>
+  <%= link_to "Manage Members", manage_members_project_path(@project) %> |
+  <%= link_to "Delete", @project, method: :delete, data: { confirm: "Are you sure?" } %> |
+<% end %>
+
+<%= link_to "All Projects", projects_path %>
