@@ -1,6 +1,7 @@
 class UserProfilesController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_user_profile, only: %i[ show edit update destroy ]
-
+  
   # GET /user_profiles or /user_profiles.json
   def index
     @user_profiles = UserProfile.all
@@ -17,7 +18,23 @@ class UserProfilesController < ApplicationController
 
   # GET /user_profiles/1/edit
   def edit
+    @user = current_user
     @user_profile = current_user.user_profile
+  end
+
+  # PATCH/PUT /user_profiles/1 or /user_profiles/1.json
+  def update
+    @user = current_user
+    @user_profile = current_user.user_profile
+
+    user_updated = @user.update(user_params)
+    profile_updated = @user_profile.update(user_profile_params)
+
+    if user_updated && profile_updated
+      redirect_to root_path, notice: "Profile updated! hf"
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   # POST /user_profiles or /user_profiles.json
@@ -35,24 +52,7 @@ class UserProfilesController < ApplicationController
     end
   end
 
-  # PATCH/PUT /user_profiles/1 or /user_profiles/1.json
-  def update
-    # respond_to do |format|
-    #   if @user_profile.update(user_profile_params)
-    #     format.html { redirect_to @user_profile, notice: "User profile was successfully updated.", status: :see_other }
-    #     format.json { render :show, status: :ok, location: @user_profile }
-    #   else
-    #     format.html { render :edit, status: :unprocessable_entity }
-    #     format.json { render json: @user_profile.errors, status: :unprocessable_entity }
-    #   end
-    # end
-    @user_profile = current_user.user_profile
-    if @user_profile.update(user_profile_params)
-      redirect_to edit_user_profile_path, notice: "Profile updated!"
-    else
-      render :edit, status: :unprocessable_entity
-    end
-  end
+  
 
   # DELETE /user_profiles/1 or /user_profiles/1.json
   def destroy
@@ -65,14 +65,21 @@ class UserProfilesController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_user_profile
-      @user_profile = UserProfile.find(params.expect(:id))
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_user_profile
+    puts "------------------------------------"
+    puts current_user
+    @user_profile = current_user.user_profile
+    @user = current_user
+  end
 
-    # Only allow a list of trusted parameters through.
-    def user_profile_params
-      # params.fetch(:user_profile, {})
-      params.require(:user_profile).permit(:name, :email, :designation, :ancestry)
-    end
+  def user_params
+    params.require(:user).permit(:email, :password, :password_confirmation) #:current_password LEFT FOR NOW
+  end
+  # Only allow a list of trusted parameters through.
+  def user_profile_params
+    # params.fetch(:user_profile, {})
+    params.require(:user_profile).permit(:name, :designation, :parent_id)
+  end 
+  
 end

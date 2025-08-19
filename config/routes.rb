@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users
-  resources :user_profiles, only: [:edit, :update]
+  resource :user_profile, only: [:edit, :update]
+  #get :edit, to: "user_profiles#edit"
   #resources :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -13,5 +14,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  "devise/sessions#new"
+  root "user_profiles#show"
 end

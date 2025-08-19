@@ -1,14 +1,10 @@
-<h2>Edit Profile</h2>
+<h2>Update Profile</h2>
 
-<%= form_with(model: @user_profile, url: user_profile_path, method: :patch) do |f| %>
+<%= form_with model: @user_profile, url: user_profile_path, local: true do |f| %>
+  <h3>Profile Info</h3>
   <div>
     <%= f.label :name %>
     <%= f.text_field :name %>
-  </div>
-
-  <div>
-    <%= f.label :email %>
-    <%= f.email_field :email %>
   </div>
 
   <div>
@@ -17,6 +13,40 @@
   </div>
 
   <div>
+    <%= f.label :parent_id, "Parent Profile" %>
+    <%= f.collection_select :parent_id,
+                            UserProfile.where.not(id: @user_profile.id),
+                            :id, :name,
+                            include_blank: "No Parent" %>
+  </div>
+
+  <h3>Account Info</h3>
+  <%= fields_for :user, @user do |uf| %>
+    <div>
+      <%= uf.label :email %>
+      <%= uf.email_field :email %>
+    </div>
+
+    <div>
+      <%= uf.label :password %> <small>(leave blank if not changing)</small>
+      <%= uf.password_field :password, autocomplete: "new-password" %>
+    </div>
+
+    <div>
+      <%= uf.label :password_confirmation %>
+      <%= uf.password_field :password_confirmation, autocomplete: "new-password" %>
+    </div>
+
+    <div>
+      <%= uf.label :current_password %>
+      <%= uf.password_field :current_password, autocomplete: "current-password" %>
+    </div>
+  <% end %>
+
+  <div>
     <%= f.submit "Update Profile" %>
   </div>
 <% end %>
+
+
+<%= link_to "Go Back", root_path, class: "btn btn-primary" %>
