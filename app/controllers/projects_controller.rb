@@ -1,6 +1,7 @@
 class ProjectsController < ApplicationController
     before_action :authenticate_user!
-    before_action :set_project, only: %i[ show edit update destroy manage_members add_member remove_member]
+    before_action :set_project, only: %i[ show edit update destroy manage_members add_member remove_member board]
+    after_action :add_user_self, only: [:create, :new] 
     #might need to change that when CanCan, but for now, it does the job
     #before_action :authorize_creator!, only: [:edit, :update, :destroy, :manage_members, :update_members]
   
@@ -45,6 +46,10 @@ class ProjectsController < ApplicationController
         @users = User.where.not(id: @project.creator_id)
     end
 
+    def add_user_self
+        @project.users << current_user
+    end
+
     def add_member
         @project.users << User.find(params[:member_id])
         redirect_to manage_members_project_path(@project), notice: "Member added!"
@@ -55,6 +60,11 @@ class ProjectsController < ApplicationController
         redirect_to manage_members_project_path(@project), notice: "Member removed!"
     end
 
+    def board
+        @tickets = @project.tickets.includes(:assignees, :creator)
+        @ticket = @project.tickets.build
+        @users = @project.users
+    end
     # if multi-select
     # def update_members
 

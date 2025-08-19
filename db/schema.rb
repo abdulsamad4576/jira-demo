@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_19_071019) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_19_103438) do
   create_table "project_members", force: :cascade do |t|
     t.integer "project_id", null: false
     t.integer "user_id", null: false
@@ -27,6 +27,30 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_19_071019) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["creator_id"], name: "index_projects_on_creator_id"
+  end
+
+  create_table "ticket_assignees", force: :cascade do |t|
+    t.integer "ticket_id", null: false
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ticket_id", "user_id"], name: "index_ticket_assignees_on_ticket_id_and_user_id", unique: true
+    t.index ["ticket_id"], name: "index_ticket_assignees_on_ticket_id"
+    t.index ["user_id"], name: "index_ticket_assignees_on_user_id"
+  end
+
+  create_table "tickets", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "description"
+    t.string "status", default: "to_do"
+    t.string "ticket_type"
+    t.datetime "deadline"
+    t.integer "creator_id", null: false
+    t.integer "project_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["creator_id"], name: "index_tickets_on_creator_id"
+    t.index ["project_id"], name: "index_tickets_on_project_id"
   end
 
   create_table "user_profiles", force: :cascade do |t|
@@ -54,5 +78,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_19_071019) do
   add_foreign_key "project_members", "projects"
   add_foreign_key "project_members", "users"
   add_foreign_key "projects", "users", column: "creator_id"
+  add_foreign_key "ticket_assignees", "tickets"
+  add_foreign_key "ticket_assignees", "users"
+  add_foreign_key "tickets", "projects"
+  add_foreign_key "tickets", "users", column: "creator_id"
   add_foreign_key "user_profiles", "users"
 end

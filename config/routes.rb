@@ -5,11 +5,15 @@ Rails.application.routes.draw do
 
   resources :projects do
     member do
+      get :board
       get :manage_members
       post :add_member
       delete :remove_member
     end
+    resources :tickets, only: [:create]
   end
+
+
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

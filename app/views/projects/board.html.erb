@@ -1,0 +1,66 @@
+<h2><%= @project.name %> – Board</h2>
+
+<h3>Tickets</h3>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Type</th>
+    <th>Deadline</th>
+    <th>Creator</th>
+    <th>Assignees</th>
+  </tr>
+
+  <% @tickets.each do |ticket| %>
+    <tr>
+      <td><%= ticket.name %></td>
+      <td><%= ticket.description %></td>
+      <td><%= ticket.status %></td>
+      <td><%= ticket.ticket_type %></td>
+      <td><%= ticket.deadline&.strftime("%Y-%m-%d") %></td>
+      <td><%= ticket.creator.email %></td>
+      <td><%= ticket.assignees.map(&:email).join(", ") %></td>
+    </tr>
+  <% end %>
+</table>
+
+<hr>
+
+<h3>Create New Ticket</h3>
+<%= form_with model: [@project, @ticket], local: true do |f| %>
+  <div>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :description %><br>
+    <%= f.text_area :description %>
+  </div>
+
+  <div>
+    <%= f.label :status %><br>
+    <%= f.select :status, ["to_do", "in_progress", "closed"] %>
+  </div>
+
+  <div>
+    <%= f.label :ticket_type %><br>
+    <%= f.text_field :ticket_type %>
+  </div>
+
+  <div>
+    <%= f.label :deadline %><br>
+    <%= f.date_field :deadline %>
+  </div>
+
+  <div>
+    <%= f.label :assignee_ids, "Assign to Members" %><br>
+    <%= f.collection_select :assignee_ids, @users, :id, :email, {}, { multiple: true, size: 5 } %>
+  </div>
+
+  <%= f.submit "Create Ticket" %>
+<% end %>
+
+<br>
+<%= link_to "Back to Project", @project %>

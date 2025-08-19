@@ -14,6 +14,11 @@ class User < ApplicationRecord
   has_many :projects, through: :project_members
   has_many :project_members
 
+  #relation with tickets
+  has_many :created_tickets, class_name: "Ticket", foreign_key: :creator_id
+  #relation with tickets, M to N
+  has_many :assigned_tickets, through: :ticket_assignees, source: :ticket
+  has_many :ticket_assignees
 
   
 
