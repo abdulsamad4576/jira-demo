@@ -1,0 +1,13 @@
+<h2><%= @ticket.name %></h2>
+
+<p><strong>Status:</strong> <%= @ticket.status %></p>
+<p><strong>Type:</strong> <%= @ticket.ticket_type %></p>
+<p><strong>Deadline:</strong> <%= @ticket.deadline %></p>
+<p><strong>Assignees:</strong> <%= @ticket.assignees.map(&:email).join(", ") %></p>
+<p><strong>Description:</strong><br><%= simple_format(@ticket.description) %></p>
+<p><strong>Created By:</strong> <%= @ticket.creator.email %></p>
+<%= link_to "Back to Board", board_project_path(@project) %> |
+<%= link_to "Edit", edit_project_ticket_path(@project, @ticket) %> |
+<% if @ticket.creator == current_user %>
+  <%= link_to "Delete", project_ticket_path(@project, @ticket), method: :delete, data: { confirm: "Are you sure?" } %>
+<% end %>

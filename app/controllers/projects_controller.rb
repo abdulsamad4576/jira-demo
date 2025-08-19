@@ -62,7 +62,7 @@ class ProjectsController < ApplicationController
 
     def board
         @tickets = @project.tickets.includes(:assignees, :creator)
-        @ticket = @project.tickets.build
+        #@ticket = @project.tickets.build
         @users = @project.users
     end
     # if multi-select
