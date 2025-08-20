@@ -1,5 +1,10 @@
 <h2><%= @project.name %> - Board</h2>
 
+<%= form_with url: board_project_path(@project), method: :get, local: true do |f| %>
+  <%= f.search_field :q, value: params[:q], placeholder: "Search tickets..." %>
+  <%= f.submit "Search" %>
+<% end %>
+
 <table border="1" cellpadding="8" cellspacing="0">
   <thead>
     <tr>
@@ -11,7 +16,7 @@
     </tr>
   </thead>
   <tbody>
-    <% @project.tickets.each do |ticket| %>
+    <% @tickets.each do |ticket| %>
       <tr>
         <td><%= link_to ticket.name, project_ticket_path(@project, ticket) %></td>
         <td><%= ticket.status %></td>

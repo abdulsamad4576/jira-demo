@@ -61,10 +61,27 @@ class ProjectsController < ApplicationController
     end
 
     def board
-        @tickets = @project.tickets.includes(:assignees, :creator)
-        #@ticket = @project.tickets.build
-        @users = @project.users
+        query = params[:q].presence || "*"
+        @tickets =
+        Ticket.search(
+            query,
+            fields: [:name, :description],
+            match: :word_start,                     # enables partial matches when you type
+            where: { project_id: @project.id },
+            page: params[:page],
+            per_page: 20,
+            order: { _score: :desc }
+        )
+    rescue Faraday::ConnectionFailed, Searchkick::Error
+        # Fallback if search server is down (SQLite is case-insensitive with LIKE)
+        q = "%#{params[:q]}%"
+        @tickets = @project.tickets.where("name LIKE ? OR description LIKE ?", q, q)
     end
+    # def board
+    #     @tickets = @project.tickets.includes(:assignees, :creator)
+    #     #@ticket = @project.tickets.build
+    #     @users = @project.users
+    # end
     # if multi-select
     # def update_members
 

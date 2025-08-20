@@ -17,7 +17,12 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
-#For auth
+# Gemfile
+gem "searchkick", "~> 5.3"       # supports ES/OpenSearch 7 & 8
+gem "elasticsearch", "~> 8.8"    # Ruby client for Elasticsearch 8.x
+
+
+#For authent
 gem "devise"
 
 #for job queue
