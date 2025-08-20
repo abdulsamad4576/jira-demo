@@ -6,6 +6,7 @@ class Ticket < ApplicationRecord
     has_many :assignees, through: :ticket_assignees, source: :user
 
     after_commit :notify_assignees_async, on: :create
+    has_paper_trail
     searchkick callbacks: :async, word_start: [:name, :description]
     def search_data
         {
