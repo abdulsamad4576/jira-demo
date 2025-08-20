@@ -37,6 +37,12 @@ class ProjectsController < ApplicationController
         end
     end
 
+    # def delete
+    #     puts "----------------------------------------------------------------"
+    #     @project.destroy
+    #     redirect_to projects_path, notice: "Deleted!"
+    # end
+
     def destroy
         @project.destroy
         redirect_to projects_path, notice: "Deleted!"

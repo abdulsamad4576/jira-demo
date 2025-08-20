@@ -1,7 +1,7 @@
 class TicketsController < ApplicationController
     before_action :set_project
     #before_action :authorize_destroy, only: [:destroy]
-    before_action :set_ticket, only: [:show, :update, :edit, :delete]
+    before_action :set_ticket, only: [:show, :update, :edit, :destroy]
 
     def new
         @ticket = @project.tickets.build
@@ -29,7 +29,8 @@ class TicketsController < ApplicationController
         end
     end
 
-    def delete
+    def destroy
+        @ticket = @project.tickets.find(params[:id])
         @ticket.destroy
         redirect_to board_project_path(@project), notice: "Ticket deleted."
     end

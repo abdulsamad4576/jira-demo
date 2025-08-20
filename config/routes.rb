@@ -14,7 +14,9 @@ Rails.application.routes.draw do
       post :add_member
       delete :remove_member
     end
-    resources :tickets
+    resources :tickets do
+      resources :ticket_comments, only: [:create, :destroy]
+    end
   end
 
 

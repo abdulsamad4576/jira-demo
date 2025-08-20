@@ -8,6 +8,10 @@ class Ticket < ApplicationRecord
     after_commit :notify_assignees_async, on: :create
     has_paper_trail
     searchkick callbacks: :async, word_start: [:name, :description]
+
+    has_many :ticket_comments, dependent: :destroy
+    
+    #for elastic search
     def search_data
         {
             name: name,

@@ -9,5 +9,30 @@
 <%= link_to "Back to Board", board_project_path(@project) %> |
 <%= link_to "Edit", edit_project_ticket_path(@project, @ticket) %> 
 <% if @ticket.creator == current_user %>
-  | <%= link_to "Delete", @project , method: :delete, data: { confirm: "Are you sure?" } %>
+  | <%= link_to "Delete", [@project, @ticket], method: :delete, 
+        data: { turbo_method: :delete, confirm: "Are you sure?" } %>
+<% end %>
+
+<h3>Comments</h3>
+<% @ticket.ticket_comments.each do |comment| %>
+  <div class="comment">
+    <p><strong><%= comment.creator.email %>:</strong> <%= comment.content %></p>
+    <p><small><%= time_ago_in_words(comment.created_at) %> ago</small></p>
+    <% if comment.creator == current_user %>
+      <%= link_to "Delete", project_ticket_ticket_comment_path(@ticket.project, @ticket, comment),
+                  method: :delete, data: { turbo_method: :delete, confirm: "Are you sure?" } %>
+    <% end %>
+  </div>
+<% end %>
+
+<hr>
+
+<h4>Add a Comment</h4>
+<%= form_with(model: [@ticket.project, @ticket, TicketComment.new], local: true) do |form| %>
+  <div>
+    <%= form.text_area :content, rows: 3 %>
+  </div>
+  <div>
+    <%= form.submit "Post Comment" %>
+  </div>
 <% end %>

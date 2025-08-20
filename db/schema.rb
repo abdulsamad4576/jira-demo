@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_20_083156) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_20_095622) do
   create_table "project_members", force: :cascade do |t|
     t.integer "project_id", null: false
     t.integer "user_id", null: false
@@ -37,6 +37,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_20_083156) do
     t.index ["ticket_id", "user_id"], name: "index_ticket_assignees_on_ticket_id_and_user_id", unique: true
     t.index ["ticket_id"], name: "index_ticket_assignees_on_ticket_id"
     t.index ["user_id"], name: "index_ticket_assignees_on_user_id"
+  end
+
+  create_table "ticket_comments", force: :cascade do |t|
+    t.text "content"
+    t.integer "ticket_id", null: false
+    t.integer "creator_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["creator_id"], name: "index_ticket_comments_on_creator_id"
+    t.index ["ticket_id"], name: "index_ticket_comments_on_ticket_id"
   end
 
   create_table "tickets", force: :cascade do |t|
@@ -90,6 +100,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_20_083156) do
   add_foreign_key "projects", "users", column: "creator_id"
   add_foreign_key "ticket_assignees", "tickets"
   add_foreign_key "ticket_assignees", "users"
+  add_foreign_key "ticket_comments", "tickets"
+  add_foreign_key "ticket_comments", "users", column: "creator_id"
   add_foreign_key "tickets", "projects"
   add_foreign_key "tickets", "users", column: "creator_id"
   add_foreign_key "user_profiles", "users"
