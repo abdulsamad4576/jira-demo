@@ -1,0 +1,11 @@
+<h2>New Ticket Assigned</h2>
+
+<p><strong>Project:</strong> <%= @project.name %></p>
+<p><strong>Ticket:</strong> <%= @ticket.name %></p>
+<p><strong>Status:</strong> <%= @ticket.status %></p>
+<p><strong>Type:</strong> <%= @ticket.ticket_type %></p>
+<p><strong>Deadline:</strong> <%= @ticket.deadline&.strftime("%Y-%m-%d") %></p>
+
+<p><%= simple_format(@ticket.description) %></p>
+
+<p><%= link_to "View Ticket", project_ticket_url(@project, @ticket) %></p>

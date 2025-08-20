@@ -20,6 +20,8 @@ gem "jbuilder"
 #For auth
 gem "devise"
 
+#for job queue
+gem "sidekiq"
 #For tree like relations between a single table
 gem 'ancestry'
 

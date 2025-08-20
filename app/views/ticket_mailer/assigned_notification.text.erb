@@ -1,0 +1,11 @@
+New Ticket Assigned
+
+Project: <%= @project.name %>
+Ticket: <%= @ticket.name %>
+Status: <%= @ticket.status %>
+Type: <%= @ticket.ticket_type %>
+Deadline: <%= @ticket.deadline&.strftime("%Y-%m-%d") %>
+
+<%= @ticket.description %>
+
+View: <%= project_ticket_url(@project, @ticket) %>
