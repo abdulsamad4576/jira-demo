@@ -19,7 +19,7 @@ gem "jbuilder"
 
 # Gemfile
 gem "searchkick", "~> 5.3"       # supports ES/OpenSearch 7 & 8
-gem "elasticsearch", "~> 8.8"    # Ruby client for Elasticsearch 8.x
+gem "elasticsearch", "~> 9.1"    # Ruby client for Elasticsearch 8.x
 
 #authoriz
 gem "cancancan", "~> 3.6"
