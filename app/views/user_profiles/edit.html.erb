@@ -26,7 +26,13 @@
       <%= uf.label :email %>
       <%= uf.email_field :email %>
     </div>
-
+    <div>
+      <%= uf.label :role %>
+      <%= uf.select :role, 
+          User.roles.keys.map { |r| [r.humanize, r] }, 
+          { selected: @user.role },
+          { class: "form-select" } %>
+    </div>
     <div>
       <%= uf.label :password %> <small>(leave blank if not changing)</small>
       <%= uf.password_field :password, autocomplete: "new-password" %>
@@ -42,10 +48,10 @@
       <%= uf.password_field :current_password, autocomplete: "current-password" %>
     </div>
   <% end %>
-
   <div>
     <%= f.submit "Update Profile" %>
   </div>
+  
 <% end %>
 
 

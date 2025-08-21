@@ -4,9 +4,10 @@ class ProjectsController < ApplicationController
     after_action :add_user_self, only: [:create, :new] 
     #might need to change that when CanCan, but for now, it does the job
     #before_action :authorize_creator!, only: [:edit, :update, :destroy, :manage_members, :update_members]
-  
+    load_and_authorize_resource
+
     def index
-        @projects = Project.all
+        @projects = @projects.accessible_by(current_ability)
     end
 
     def show
@@ -81,7 +82,7 @@ class ProjectsController < ApplicationController
     rescue Faraday::ConnectionFailed, Searchkick::Error
         # Fallback if search server is down (SQLite is case-insensitive with LIKE)
         q = "%#{params[:q]}%"
-        @tickets = @project.tickets.where("name LIKE ? OR description LIKE ?", q, q)
+        @tickets = @project.tickets.accessible_by(current_ability).where("name LIKE ? OR description LIKE ?", q, q)
     end
     # def board
     #     @tickets = @project.tickets.includes(:assignees, :creator)

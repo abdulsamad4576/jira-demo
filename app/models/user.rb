@@ -20,7 +20,7 @@ class User < ApplicationRecord
   has_many :assigned_tickets, through: :ticket_assignees, source: :ticket
   has_many :ticket_assignees
 
-  
+  enum :role, member: 0, manager: 1, admin: 2
 
 
   #whenever user is created on signup, its corresponding UserProfile is generated

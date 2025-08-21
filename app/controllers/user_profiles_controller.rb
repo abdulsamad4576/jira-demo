@@ -29,7 +29,8 @@ class UserProfilesController < ApplicationController
 
     user_updated = @user.update(user_params)
     profile_updated = @user_profile.update(user_profile_params)
-
+    puts "==========================="
+    puts user_profile_params
     if user_updated && profile_updated
       redirect_to root_path, notice: "Profile updated! hf"
     else
@@ -74,7 +75,7 @@ class UserProfilesController < ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(:email, :password, :password_confirmation) #:current_password LEFT FOR NOW
+    params.require(:user).permit(:email, :password,:role, :password_confirmation) #:current_password LEFT FOR NOW
   end
   # Only allow a list of trusted parameters through.
   def user_profile_params

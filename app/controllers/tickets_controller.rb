@@ -2,7 +2,8 @@ class TicketsController < ApplicationController
     before_action :set_project
     #before_action :authorize_destroy, only: [:destroy]
     before_action :set_ticket, only: [:show, :update, :edit, :destroy]
-
+    load_and_authorize_resource
+    
     def new
         #@project = Project.find(params[:project_id])
         @ticket = @project.tickets.build
