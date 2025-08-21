@@ -4,17 +4,30 @@ class TicketsController < ApplicationController
     before_action :set_ticket, only: [:show, :update, :edit, :destroy]
 
     def new
+        #@project = Project.find(params[:project_id])
         @ticket = @project.tickets.build
+        puts "IN NEW", 
+        @ticket.inspect
     end
+
     def create
-        @project = Project.find(params[:project_id])
+        #@project = Project.find(params[:project_id])
         @ticket = @project.tickets.build(ticket_params)
         puts "------------------------"
         puts ticket_params
         puts @ticket.inspect
+        puts @ticket.ticket_assignees.inspect
+        puts "hey",@ticket.id
         @ticket.creator = current_user
+        # @ticket.ticket_assignees.update_all(ticket_id: @ticket.id)
+        # @ticket.ticket_assignees.update_all(status: @ticket.status)  
+        # @ticket.ticket_assignees.each do |a|
+        #     puts a
+        # end
+
         puts "------------------------"
         if @ticket.save
+            @ticket.ticket_assignees.update_all(status: @ticket.status)
             redirect_to board_project_path(@project), notice: "Ticket created!"
         else
             redirect_to board_project_path(@project), alert: "Could not create ticket."
@@ -23,9 +36,9 @@ class TicketsController < ApplicationController
 
     def update
         if @ticket.update(ticket_params)
-        redirect_to board_project_path(@project), notice: "Ticket updated!"
+            redirect_to board_project_path(@project), notice: "Ticket updated!"
         else
-        render :edit, status: :unprocessable_entity
+            render :edit, status: :unprocessable_entity
         end
     end
 
@@ -42,7 +55,7 @@ class TicketsController < ApplicationController
     end
 
     def ticket_params
-        params.require(:ticket).permit(:name, :description, :status, :ticket_type, :deadline, assignee_ids: [])
+        params.require(:ticket).permit(:name, :description, :id, :status, :ticket_type, :deadline, assignee_ids: [])
     end
 
     def set_ticket

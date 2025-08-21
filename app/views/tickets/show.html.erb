@@ -13,6 +13,23 @@
         data: { turbo_method: :delete, confirm: "Are you sure?" } %>
 <% end %>
 
+<h3>Assignees</h3>
+<ul>
+  <% @ticket.ticket_assignees.each do |ta| %>
+    <li>
+      <%= ta.user.email %> - 
+      <% if ta.user == current_user %>
+        <%= form_with(model: [@ticket.project, @ticket, ta], method: :patch, local: true) do |f| %>
+          <%= f.select :status, TicketAssignee.statuses.keys.map { |s| [s.humanize, s] }, selected: ta.status %>
+          <%= f.submit "Update" %>
+        <% end %>
+      <% else %>
+        <%= ta.status.humanize %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
 <h3>Comments</h3>
 <% @ticket.ticket_comments.each do |comment| %>
   <div class="comment">

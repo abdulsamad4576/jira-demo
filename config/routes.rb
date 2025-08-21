@@ -16,6 +16,7 @@ Rails.application.routes.draw do
     end
     resources :tickets do
       resources :ticket_comments, only: [:create, :destroy]
+      resources :ticket_assignees, only: [:update]
     end
   end
 

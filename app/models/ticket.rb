@@ -11,6 +11,8 @@ class Ticket < ApplicationRecord
 
     has_many :ticket_comments, dependent: :destroy
     
+    enum :status, to_do: 0, in_progress: 1, done: 2
+
     #for elastic search
     def search_data
         {
@@ -24,6 +26,18 @@ class Ticket < ApplicationRecord
             creator_id: creator_id,
             created_at: created_at
         }
+    end
+
+    def update_status_from_assignees
+        return if ticket_assignees.empty?
+
+        if ticket_assignees.all?(&:to_do?)
+            update!(status: :to_do)
+        elsif ticket_assignees.all?(&:done?)
+            update!(status: :done)
+        else
+            update!(status: :in_progress)
+        end
     end
 
     private

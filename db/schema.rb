@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_20_095622) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_20_124425) do
   create_table "project_members", force: :cascade do |t|
     t.integer "project_id", null: false
     t.integer "user_id", null: false
@@ -34,6 +34,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_20_095622) do
     t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "status", default: 0, null: false
     t.index ["ticket_id", "user_id"], name: "index_ticket_assignees_on_ticket_id_and_user_id", unique: true
     t.index ["ticket_id"], name: "index_ticket_assignees_on_ticket_id"
     t.index ["user_id"], name: "index_ticket_assignees_on_user_id"
@@ -52,13 +53,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_20_095622) do
   create_table "tickets", force: :cascade do |t|
     t.string "name", null: false
     t.text "description"
-    t.string "status", default: "to_do"
     t.string "ticket_type"
     t.datetime "deadline"
     t.integer "creator_id", null: false
     t.integer "project_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "status"
     t.index ["creator_id"], name: "index_tickets_on_creator_id"
     t.index ["project_id"], name: "index_tickets_on_project_id"
   end
