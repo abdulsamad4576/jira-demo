@@ -1,0 +1,79 @@
+<h1>Admin: Tickets</h1>
+
+<%= search_form_for @q, url: admin_path, method: :get do |f| %>
+  <fieldset style="margin-bottom:1rem;">
+    <legend>Filters</legend>
+
+    <div>
+      <%= f.label :name_or_description_cont, "Text Search" %><br>
+      <%= f.search_field :name_or_description_cont, placeholder: "title or description…" %>
+    </div>
+
+    <div>
+      <%= f.label :status_eq, "Status" %><br>
+      <%= f.select :status_eq,
+          Ticket.statuses.keys.map { |s| [s.humanize, s] },
+          include_blank: "Any" %>
+    </div>
+
+    <div>
+      <%= f.label :ticket_type_eq, "Type" %><br>
+      <%= f.text_field :ticket_type_eq, placeholder: "Feature/Bug/etc" %>
+    </div>
+
+    <div>
+      <%= f.label :project_name_cont, "Project name contains" %><br>
+      <%= f.search_field :project_name_cont %>
+    </div>
+
+    <div>
+      <%= f.label :creator_email_cont, "Creator email contains" %><br>
+      <%= f.search_field :creator_email_cont %>
+    </div>
+
+    <div>
+      <%= f.label :deadline_gteq, "Deadline from" %><br>
+      <%= f.date_field :deadline_gteq %>
+    </div>
+
+    <div>
+      <%= f.label :deadline_lteq, "Deadline to" %><br>
+      <%= f.date_field :deadline_lteq %>
+    </div>
+
+    <div style="margin-top:0.5rem;">
+      <%= f.submit "Filter" %>
+      <%= link_to "Reset", admin_path %>
+    </div>
+  </fieldset>
+<% end %>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= sort_link @q, :name,        "Name" %></th>
+      <th><%= sort_link @q, :status,      "Status" %></th>
+      <th><%= sort_link @q, :ticket_type, "Type" %></th>
+      <th><%= sort_link @q, :deadline,    "Deadline" %></th>
+      <th><%= sort_link @q, :project_name, "Project" %></th>
+      <th><%= sort_link @q, :creator_email, "Creator" %></th>
+      <th><%= sort_link @q, :created_at,  "Created" %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @tickets.each do |t| %>
+      <tr>
+        <td><%= link_to t.name, project_ticket_path(t.project, t) %></td>
+        <td><%= t.status&.humanize %></td>
+        <td><%= t.ticket_type %></td>
+        <td><%= t.deadline&.to_date %></td>
+        <td><%= t.project.name %></td>
+        <td><%= t.creator.email %></td>
+        <td><%= l t.created_at, format: :short %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%# If you use pagination: %>
+<%#= paginate @tickets %>

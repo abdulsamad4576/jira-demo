@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   devise_for :users
   resource :user_profile, only: [:edit, :update]
   
+  
 
   resources :projects do
     member do
@@ -20,7 +21,7 @@ Rails.application.routes.draw do
     end
   end
 
-
+  get "/admin", to: "admin/dashboard#tickets"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

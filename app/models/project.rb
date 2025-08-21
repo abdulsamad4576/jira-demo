@@ -4,4 +4,8 @@ class Project < ApplicationRecord
     has_many :users, through: :project_members
 
     has_many :tickets#
+
+    def self.ransackable_attributes(_ = nil)
+        %w[id name created_at updated_at]
+    end
 end

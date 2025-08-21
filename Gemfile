@@ -24,6 +24,9 @@ gem "elasticsearch", "~> 8.8"    # Ruby client for Elasticsearch 8.x
 #authoriz
 gem "cancancan", "~> 3.6"
 
+#for searching/filtering
+gem "ransack", "~> 4.2"
+
 gem "paper_trail"
 
 #For authent

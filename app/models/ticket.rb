@@ -39,7 +39,13 @@ class Ticket < ApplicationRecord
             update!(status: :in_progress)
         end
     end
+    def self.ransackable_attributes(_auth_object = nil)
+        %w[id name description status ticket_type deadline created_at updated_at project_id creator_id]
+    end
 
+    def self.ransackable_associations(_auth_object = nil)
+        %w[project creator assignees ticket_assignees]
+    end    
     private
         
     def notify_assignees_async

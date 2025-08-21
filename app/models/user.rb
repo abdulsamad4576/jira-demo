@@ -25,10 +25,17 @@ class User < ApplicationRecord
 
   #whenever user is created on signup, its corresponding UserProfile is generated
   after_create :automatically_generate_profile
+  def self.ransackable_attributes(_ = nil)
+    %w[id email created_at updated_at role]
+  end
 
+  def self.ransackable_associations(_ = nil)
+    %w[user_profile projects created_projects assigned_tickets]
+  end
   private
 
   def automatically_generate_profile
     create_user_profile!#has_one :user_profile means Rails gives your User instance a method create_user_profile!
   end
+
 end
