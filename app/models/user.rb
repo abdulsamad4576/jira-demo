@@ -11,17 +11,30 @@ class User < ApplicationRecord
   #relation with projects
   has_many :created_projects, class_name: "Project", foreign_key: "creator_id"
   #relation with Project, M to N
-  has_many :projects, through: :project_members
   has_many :project_members
+  has_many :projects, through: :project_members
 
   #relation with tickets
   has_many :created_tickets, class_name: "Ticket", foreign_key: :creator_id
   #relation with tickets, M to N
-  has_many :assigned_tickets, through: :ticket_assignees, source: :ticket
   has_many :ticket_assignees
+  has_many :assigned_tickets, through: :ticket_assignees, source: :ticket
+  
 
   enum :role, member: 0, manager: 1, admin: 2
 
+  searchkick word_start: [:email, :name]
+  #for elastic search
+  def search_data
+    {
+      name: user_profile&.name,
+      email: email,
+      role: role,
+      project_ids: projects.pluck(:id),
+      ticket_ids: assigned_tickets.pluck(:id),
+      created_at: created_at
+    }
+  end
 
   #whenever user is created on signup, its corresponding UserProfile is generated
   after_create :automatically_generate_profile

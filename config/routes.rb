@@ -22,6 +22,7 @@ Rails.application.routes.draw do
   end
 
   get "/admin", to: "admin/dashboard#tickets"
+  get "/admin/analytics", to: "admin/dashboard#analytics"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

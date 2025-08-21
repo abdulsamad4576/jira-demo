@@ -1,0 +1,79 @@
+<h2>Analytics Dashboard</h2>
+
+<!-- Section 1: Status filter -->
+<h3>Tickets by Status</h3>
+<%= form_with url: admin_analytics_path, method: :get, local: true do %>
+  <%= select_tag :status, options_for_select(["to_do", "in_progress", "done"], params[:status]), include_blank: true %>
+  <%= submit_tag "Filter" %>
+<% end %>
+
+<% @status_tickets.each do |t| %>
+  <p><%= t.name %> - <%= t.status %></p>
+<% end %>
+
+<hr>
+
+<!-- Section 2: Tickets by Assignee -->
+<h3>Tickets by Assignee</h3>
+<%= form_with url: admin_analytics_path, method: :get, local: true do %>
+  <%= select_tag :assignee_id,
+        options_from_collection_for_select(@users, :id, :email, params[:assignee_id]),
+        include_blank: "Select a user" %>
+  <%= submit_tag "Filter" %>
+<% end %>
+
+<p><strong><%= @tickets_by_assignee.count %> tickets found</strong></p>
+
+
+
+<hr>
+
+<!-- Section 3: Text Search -->
+<h3>Search Tickets</h3>
+<%= form_with url: admin_analytics_path, method: :get, local: true do %>
+  <%= text_field_tag :q, params[:q] %>
+  <%= submit_tag "Search" %>
+<% end %>
+
+<% @text_results.each do |t| %>
+  <p><%= t.name %> - <%= t.description.truncate(50) %></p>
+<% end %>
+
+<hr>
+
+<!-- Section 4: Deadline Range -->
+<h3>Tickets by Deadline Range</h3>
+<%= form_with url: admin_analytics_path, method: :get, local: true do %>
+  <%= date_field_tag :d_start, params[:d_start] %>
+  <%= date_field_tag :d_end, params[:d_end] %>
+  <%= submit_tag "Filter" %>
+<% end %>
+
+<% @deadline_tickets.each do |t| %>
+  <p><%= t.name %> - Deadline: <%= t.deadline %></p>
+<% end %>
+
+<hr>
+
+<!-- Base datasets -->
+<h3>Recently Created Tickets</h3>
+<% @sorted_tickets.each do |t| %>
+  <p><%= t.name %> - Created: <%= t.created_at.to_date %></p>
+<% end %>
+
+<!-- Static datasets -->
+<h3>Overdue Tickets</h3>
+<% @overdue_tickets.each do |t| %>
+  <p><%= t.name %> - Created: <%= t.created_at.to_date %></p>
+<% end %>
+
+<!-- Overdie datasets -->
+<h3>Sorted Projects</h3>
+<% @sorted_projects.each do |t| %>
+  <p><%= t.name %> - Created: <%= t.created_at.to_date %></p>
+<% end %>
+
+<h3>Sorted Users</h3>
+<% @sorted_users.each do |t| %>
+  <p><%= t.email %> - Created: <%= t.created_at.to_date %></p>
+<% end %>

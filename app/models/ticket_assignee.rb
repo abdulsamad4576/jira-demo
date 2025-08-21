@@ -6,6 +6,18 @@ class TicketAssignee < ApplicationRecord
 
     after_save :update_status_of_ticket
 
+    searchkick
+
+    def search_data
+        {
+            ticket_id: ticket_id,
+            user_id: user_id,
+            user_email: user.email,
+            ticket_name: ticket.name,
+            status: status,
+            deadline: ticket.deadline
+        }
+    end
     private
 
     def update_status_of_ticket
