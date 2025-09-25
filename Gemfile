@@ -25,7 +25,7 @@ gem "elasticsearch", "~> 8.8"    # Ruby client for Elasticsearch 8.x
 gem "cancancan", "~> 3.6"
 
 #for searching/filtering
-gem "ransack", "~> 4.2"
+gem "ransack", "~> 4.4"
 
 gem "paper_trail"
 
